@@ -41,7 +41,8 @@ class OnceData:
         self.data_name_list = []
         self.write_data_list = []
         self.simu_data = {}
-        self.result = { "answer": [], "teacher": [], "query": [], "year": [], "level": [], "diff": [], "horce_body": [] }
+        self.result = { "answer": [], "teacher": [], "query": [], "year": [], \
+                        "level": [], "diff": [], "horce_body": [], "category": {} }
         self.data_name_read()
 
     def data_name_read( self ):
@@ -61,17 +62,16 @@ class OnceData:
 
     def data_list_create( self, data_dict ):
         result = []
-        write_instance = []
+        name_list = sorted( list( data_dict.keys() ) )
         
-        for data_name in self.data_name_list:
-            try:
+        for data_name in name_list:
+            if data_dict[data_name] == lib.escapeValue:
+                result.append( math.nan )
+            else:
                 result.append( round( data_dict[data_name], 3 ) )
-                write_instance.append( data_name )
-            except:
-                continue
 
         if len( self.write_data_list ) == 0:
-            self.write_data_list = copy.deepcopy( write_instance )
+            self.write_data_list = copy.deepcopy( name_list )
 
         return result
 
@@ -104,7 +104,8 @@ class OnceData:
         day = race_id[9]
         num = race_id[7]
 
-        key_kind = str( self.race_data.data["kind"] )      
+        key_kind = str( self.race_data.data["kind"] )
+        key_dist = str( self.race_data.data["dist"] )
         ymd = { "year": self.race_data.data["year"], \
                "month": self.race_data.data["month"], \
                "day": self.race_data.data["day"] }
@@ -170,7 +171,7 @@ class OnceData:
             if getHorceData.limb_math == 2:
                 escape_limb2_count += 1
 
-            escape_within_rank = -1
+            escape_within_rank = lib.escapeValue
             
             if getHorceData.limb_math == 1 or getHorceData.limb_math == 2:
                 escape_within_rank = cd.horce_number()
@@ -366,41 +367,57 @@ class OnceData:
                     predict_netkeiba_deployment = t
                     break
 
+            category_data = []
             t_instance = {}
             t_instance[data_name.predict_first_passing_rank] = predict_first_passing_rank
             t_instance[data_name.predict_first_passing_rank_index] = predict_first_passing_rank_index
             t_instance[data_name.predict_first_passing_rank_stand] = predict_first_passing_rank_stand
             t_instance[data_name.all_horce_num] = cd.all_horce_num()
+            category_data.append( data_name.all_horce_num )
             t_instance[data_name.ave_burden_weight_diff] = ave_burden_weight_diff
             t_instance[data_name.ave_first_passing_rank] = ave_first_passing_rank
             t_instance[data_name.ave_first_last_diff] = ave_first_last_diff
             t_instance[data_name.baba] = cd.baba_status()
+            category_data.append( data_name.baba )
             t_instance[data_name.before_diff] = before_diff_score
             t_instance[data_name.before_first_passing_rank] = before_first_passing_rank
             t_instance[data_name.before_first_last_diff] = before_first_last_diff
             t_instance[data_name.before_id_weight] = before_id_weight_score
             t_instance[data_name.before_last_passing_rank] = before_last_passing_rank
             t_instance[data_name.before_rank] = before_rank
+            category_data.append( data_name.before_rank )
             t_instance[data_name.burden_weight] = burden_weight_score
             t_instance[data_name.dist_kind] = cd.dist_kind()
+            category_data.append( data_name.dist_kind )
             t_instance[data_name.dist_kind_count] = dist_kind_count
+            category_data.append( data_name.dist_kind_count )
             t_instance[data_name.escape_limb1_count] = escape_limb1_count
+            category_data.append( data_name.escape_limb1_count )
             t_instance[data_name.escape_limb2_count] = escape_limb2_count
+            category_data.append( data_name.escape_limb2_count )
             t_instance[data_name.horce_num] = cd.horce_number()
+            category_data.append( data_name.horce_num )
             t_instance[data_name.horce_sex] = horce_sex
+            category_data.append( data_name.horce_sex )
             t_instance[data_name.limb] = getHorceData.limb_math
+            category_data.append( data_name.limb )
             t_instance[data_name.my_limb_count] = my_limb_count_score
+            category_data.append( data_name.my_limb_count )
             t_instance[data_name.odds] = cd.odds()
             t_instance[data_name.one_popular_limb] = one_popular_limb
+            category_data.append( data_name.one_popular_limb )
             t_instance[data_name.one_popular_odds] = one_popular_odds
             t_instance[data_name.place] = place_num
             t_instance[data_name.two_popular_limb] = two_popular_limb
+            category_data.append( data_name.two_popular_limb )
             t_instance[data_name.two_popular_odds] = two_popular_odds
             t_instance[data_name.up3_standard_value] = up3_standard_value
             t_instance[data_name.weight] = weight_score
             t_instance[data_name.weather] = cd.weather()
+            category_data.append( data_name.weather )
             t_instance[data_name.diff_load_weight] = diff_load_weight
             t_instance[data_name.popular] = cd.popular()
+            category_data.append( data_name.popular )
             t_instance[data_name.ave_horce_true_skill] = \
               lib.minus( ave_race_horce_true_skill, current_race_data[data_name.horce_true_skill][count] )
             t_instance[data_name.ave_jockey_true_skill] = \
@@ -483,7 +500,9 @@ class OnceData:
               current_race_data[data_name.speed_index_index].index( current_race_data[data_name.speed_index][count] )
             t_instance[data_name.speed_index_stand] = current_race_data[data_name.speed_index_stand][count]
             t_instance[data_name.predict_netkeiba_pace] = predict_netkeiba_pace
+            category_data.append( data_name.predict_netkeiba_pace )
             t_instance[data_name.predict_netkeiba_deployment] = predict_netkeiba_deployment
+            category_data.append( data_name.predict_netkeiba_deployment )
             t_instance.update( getHorceData.getPredictPace( predict_pace ) )
             t_instance.update( lib.horce_teacher_analyze( current_race_data, t_instance, count ) )
 
@@ -508,3 +527,6 @@ class OnceData:
             self.result["year"].append( year )
             self.result["horce_body"].append( answer_horce_body )
             self.result["query"].append( { "q": len( answer_data ), "year": year } )
+
+        if len( self.result["category"] ) == 0:
+            self.result["category"] = category_data
