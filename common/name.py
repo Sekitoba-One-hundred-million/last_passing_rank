@@ -333,6 +333,8 @@ class Name:
         self.predict_after_pace_regression = "predict_after_pace_regression"
         self.predict_pace_conv = "predict_pace_conv"
         self.predict_first_up3 = "predict_first_up3"
+        self.predict_first_up3_index = "predict_first_up3_index"
+        self.predict_first_up3_stand = "predict_first_up3_stand"
         self.predict_last_up3 = "predict_last_up3"
         self.predict_netkeiba_pace = "predict_netkeiba_pace"
         self.predict_netkeiba_deployment = "predict_netkeiba_deployment"

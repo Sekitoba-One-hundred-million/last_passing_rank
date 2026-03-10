@@ -59,7 +59,6 @@ def score_check( simu_data, modelList, score_years = lib.test_years, upload = Fa
         check_data = []
         stand_score_list = []
         simu_predict_data[race_id] = {}
-        all_horce_num = len( simu_data[race_id] )
 
         for horce_id in simu_data[race_id].keys():
             predict_score = 0
@@ -68,34 +67,32 @@ def score_check( simu_data, modelList, score_years = lib.test_years, upload = Fa
                 predict_score += predict_data[i][c]
 
             predict_score /= len( predict_data )
+            predict_score = min( max( predict_score, 1 ), len( simu_data[race_id] ) )
             c += 1
-            predict_score += simu_data[race_id][horce_id]["answer"]["predict_first_passing_rank"]
+            #predict_score += simu_data[race_id][horce_id]["answer"]["predict_first_passing_rank"]
             answer_rank = simu_data[race_id][horce_id]["answer"]["last_passing_rank"]
             check_data.append( { "horce_id": horce_id, "answer": answer_rank, "score": predict_score } )
-            stand_score_list.append( predict_score )
 
-        stand_score_list = lib.standardization( stand_score_list )
         check_data = sorted( check_data, key = lambda x: x["score"] )
-        before_score = 1
-        next_rank = 1
-        continue_count = 1
 
         for i in range( 0, len( check_data ) ):
-            predict_score = -1
-            current_score = int( check_data[i]["score"] + 0.5 )
+            stand_score_list.append( check_data[i]["score"] )
+            
+        stand_score_list = lib.standardization( stand_score_list )
+
+        for i in range( 0, len( check_data ) ):
             check_answer = check_data[i]["answer"]
-            before_score = current_score
+            current_score = int( check_data[i]["score"] + 0.5 )
             simu_predict_data[race_id][check_data[i]["horce_id"]] = {}
             simu_predict_data[race_id][check_data[i]["horce_id"]]["index"] = i + 1
             simu_predict_data[race_id][check_data[i]["horce_id"]]["score"] = check_data[i]["score"]
             simu_predict_data[race_id][check_data[i]["horce_id"]]["stand"] = stand_score_list[i]
 
-            if year in score_years and not int( race_place_num ) == 8:
-                score += math.pow( max( int( check_data[i]["score"] + 0.5 ), 1 ) - check_answer, 2 )
+            if year in score_years:
+                score += abs( check_data[i]["score"] - check_answer )
                 count += 1
 
     score /= count
-    score = math.sqrt( score )
     print( "score: {}".format( score ) )
 
     if upload:

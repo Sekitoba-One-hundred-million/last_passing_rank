@@ -165,6 +165,8 @@ predict_first_passing_rank
 predict_first_passing_rank_index
 predict_first_passing_rank_stand
 predict_first_up3
+predict_first_up3_index
+predict_first_up3_stand
 predict_last_up3
 predict_netkeiba_deployment
 predict_netkeiba_pace

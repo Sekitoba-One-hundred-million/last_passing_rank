@@ -331,6 +331,8 @@ predict_before_pace_regression
 predict_after_pace_regression
 predict_pace_conv
 predict_first_up3
+predict_first_up3_index
+predict_first_up3_stand
 predict_last_up3
 predict_netkeiba_pace
 predict_netkeiba_deployment
