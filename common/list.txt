@@ -244,6 +244,10 @@ speed_index
 speed_index_devi
 speed_index_index
 speed_index_stand
+time_index
+time_index_devi
+time_index_index
+time_index_stand
 std_past_ave_last_horce_body
 std_past_max_last_horce_body
 std_past_min_last_horce_body

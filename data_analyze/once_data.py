@@ -220,7 +220,8 @@ class OnceData:
             current_race_data[data_name.jockey_last_passing_true_skill].append( jockey_last_passing_true_skill )
             current_race_data[data_name.trainer_last_passing_true_skill].append( trainer_last_passing_true_skill )
             current_race_data[data_name.corner_diff_rank_ave].append( corner_diff_rank_ave )
-            current_race_data[data_name.speed_index].append( lib.max_check( speed ) + current_time_index["max"] )
+            current_race_data[data_name.speed_index].append( lib.max_check( speed ) )
+            current_race_data[data_name.time_index].append( current_time_index["max"] )
             current_race_data[data_name.up_rate].append( pd.up_rate( key_race_money_class, self.race_data.data["up_kind_ave"]  ) )
             current_race_data[data_name.burden_weight].append( cd.burden_weight() )
             current_race_data[data_name.age].append( age )
@@ -414,7 +415,7 @@ class OnceData:
             category_data.append( data_name.limb )
             t_instance[data_name.my_limb_count] = my_limb_count_score
             category_data.append( data_name.my_limb_count )
-            t_instance[data_name.odds] = cd.odds()
+            #t_instance[data_name.odds] = cd.odds()
             t_instance[data_name.one_popular_limb] = one_popular_limb
             category_data.append( data_name.one_popular_limb )
             t_instance[data_name.one_popular_odds] = one_popular_odds
@@ -427,7 +428,7 @@ class OnceData:
             t_instance[data_name.weather] = cd.weather()
             category_data.append( data_name.weather )
             t_instance[data_name.diff_load_weight] = diff_load_weight
-            t_instance[data_name.popular] = cd.popular()
+            #t_instance[data_name.popular] = cd.popular()
             category_data.append( data_name.popular )
             t_instance[data_name.ave_horce_true_skill] = \
               lib.minus( ave_race_horce_true_skill, current_race_data[data_name.horce_true_skill][count] )
