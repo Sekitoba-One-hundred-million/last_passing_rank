@@ -44,7 +44,7 @@ class OnceData:
         self.write_data_list = []
         self.simu_data = {}
         self.result = { "answer": [], "teacher": [], "query": [], "year": [], \
-                        "level": [], "diff": [], "horce_body": [], "category": {} }
+                        "race_id": [], "diff": [], "horce_body": [], "category": {} }
         self.data_name_read()
 
     def data_name_read( self ):
@@ -396,8 +396,7 @@ class OnceData:
             t_instance[data_name.before_first_last_diff] = before_first_last_diff
             t_instance[data_name.before_id_weight] = before_id_weight_score
             t_instance[data_name.before_last_passing_rank] = before_last_passing_rank
-            t_instance[data_name.before_rank] = before_rank
-            category_data.append( data_name.before_rank )
+            #t_instance[data_name.before_rank] = before_rank
             t_instance[data_name.burden_weight] = burden_weight_score
             t_instance[data_name.dist_kind] = cd.dist_kind()
             category_data.append( data_name.dist_kind )
@@ -506,7 +505,7 @@ class OnceData:
             t_instance[data_name.money] = money_score
             t_instance[data_name.popular_rank] = popular_rank
             t_instance[data_name.before_speed] = before_speed_score
-            t_instance[data_name.before_popular] = before_popular
+            #t_instance[data_name.before_popular] = before_popular
             t_instance[data_name.speed_index] = current_race_data[data_name.speed_index][count]
             t_instance[data_name.speed_index_index] = \
               current_race_data[data_name.speed_index_index].index( current_race_data[data_name.speed_index][count] )
@@ -541,6 +540,7 @@ class OnceData:
             self.result["answer"].append( answer_data )
             self.result["teacher"].append( teacher_data )
             self.result["year"].append( year )
+            self.result["race_id"].append( race_id )
             self.result["horce_body"].append( answer_horce_body )
             self.result["query"].append( { "q": len( answer_data ), "year": year } )
 
